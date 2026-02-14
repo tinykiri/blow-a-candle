@@ -1,0 +1,662 @@
+/* ===== BASE ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #ffffff;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.hidden { display: none !important; }
+
+/* Valentine title */
+#valentine-title {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #e8758a;
+  font-size: 2.4rem;
+  font-style: italic;
+  letter-spacing: 0.15em;
+  text-align: center;
+  z-index: 300;
+  pointer-events: none;
+  text-shadow: 0 0 30px rgba(232, 117, 138, 0.3);
+  animation: title-glow 2s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+@keyframes title-glow {
+  0%, 100% { opacity: 0.8; text-shadow: 0 0 20px rgba(232, 117, 138, 0.2); }
+  50% { opacity: 1; text-shadow: 0 0 40px rgba(232, 117, 138, 0.5); }
+}
+
+/* Heart-shaped camera frame */
+#photo-frame {
+  display: inline-block;
+  margin-left: 20px;
+  position: relative;
+  top: 15px;
+  transform: rotate(5deg);
+  vertical-align: top;
+}
+
+#heart-clip {
+  width: 100px;
+  height: 100px;
+  background: #ff6b8a;
+  clip-path: path('M50,90 C20,70 0,50 0,35 C0,18 12,5 25,5 C35,5 44,12 50,22 C56,12 65,5 75,5 C88,5 100,18 100,35 C100,50 80,70 50,90 Z');
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  position: relative;
+  animation: camera-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes camera-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+#camera-feed {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: path('M50,90 C20,70 0,50 0,35 C0,18 12,5 25,5 C35,5 44,12 50,22 C56,12 65,5 75,5 C88,5 100,18 100,35 C100,50 80,70 50,90 Z');
+  transform: scale(0.85) scaleX(-1);
+}
+
+#photo-caption {
+  color: #e8758a;
+  font-size: 0.7rem;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  text-align: center;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+/* ===== SCENE 1: MAIN CANDLE ===== */
+#scene1 {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Tap overlay */
+#tap-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  cursor: pointer;
+  background: rgba(255,255,255,0.5);
+}
+
+#tap-overlay span {
+  color: #e8758a;
+  font-size: 1.8rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  animation: pulse-text 2s ease-in-out infinite;
+  text-shadow: 0 0 20px rgba(232, 117, 138, 0.3);
+}
+
+@keyframes pulse-text {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Blow instruction */
+#blow-instruction {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #e8758a;
+  font-size: 2.2rem;
+  font-style: italic;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  z-index: 50;
+  text-shadow: 0 0 25px rgba(232, 117, 138, 0.3);
+  animation: pulse-text 1.5s ease-in-out infinite;
+}
+
+/* Mic level indicator */
+#mic-bar {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 6px;
+  background: rgba(232, 117, 138, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  z-index: 50;
+}
+
+#mic-level {
+  width: 0%;
+  height: 100%;
+  background: #f8b4c8;
+  border-radius: 3px;
+  transition: width 0.05s linear;
+}
+
+/* Main candle */
+#main-candle-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: -250px;
+}
+
+#main-candle {
+  position: relative;
+  transform-origin: bottom center;
+}
+
+/* Flame */
+.flame-container {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  height: 120px;
+  z-index: 2;
+}
+
+.flame {
+  width: 50px;
+  height: 110px;
+  background: radial-gradient(ellipse at center bottom,
+    #fff 0%,
+    #ffcc33 30%,
+    #ff6600 60%,
+    rgba(255, 50, 0, 0.4) 80%,
+    transparent 100%
+  );
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: flicker 0.15s ease-in-out infinite alternate;
+  filter: blur(1.5px);
+  position: relative;
+}
+
+.flame-inner {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 40px;
+  background: radial-gradient(ellipse, #fff 0%, #ffe88a 50%, transparent 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: flicker-inner 0.1s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  0%   { transform: scaleY(1) scaleX(1) rotate(-1deg); }
+  25%  { transform: scaleY(1.05) scaleX(0.95) rotate(1deg); }
+  50%  { transform: scaleY(0.95) scaleX(1.03) rotate(-0.5deg); }
+  75%  { transform: scaleY(1.03) scaleX(0.97) rotate(0.5deg); }
+  100% { transform: scaleY(0.98) scaleX(1.02) rotate(1deg); }
+}
+
+@keyframes flicker-inner {
+  0%   { transform: translateX(-50%) scaleY(1); }
+  100% { transform: translateX(-50%) scaleY(1.1) scaleX(0.9); }
+}
+
+/* Candle body */
+.candle-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wick {
+  width: 4px;
+  height: 24px;
+  background: #333;
+  border-radius: 2px;
+}
+
+.wax {
+  width: 120px;
+  height: 500px;
+  background: linear-gradient(135deg, #fdf6e3 0%, #f5e6c8 50%, #e8d5a8 100%);
+  border-radius: 8px 8px 4px 4px;
+  box-shadow:
+    inset -8px 0 16px rgba(0,0,0,0.05),
+    inset 8px 0 16px rgba(255,255,255,0.3),
+    0 4px 30px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.wax::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 15px;
+  background: radial-gradient(ellipse, rgba(255,200,100,0.3) 0%, transparent 70%);
+  border-radius: 8px 8px 0 0;
+}
+
+.candle-base {
+  width: 150px;
+  height: 20px;
+  background: linear-gradient(to bottom, #c9a96e, #a07840);
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+}
+
+/* Candle glow */
+#main-candle .flame-container::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(255,160,50,0.1) 0%, transparent 70%);
+  pointer-events: none;
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* Smoke particles */
+.smoke-container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 120px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.smoke-particle {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background: rgba(180, 180, 180, 0.4);
+  border-radius: 50%;
+  filter: blur(4px);
+}
+
+/* Sensitivity control */
+#sensitivity-control {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.5s;
+  z-index: 50;
+}
+
+#sensitivity-control.visible {
+  opacity: 1;
+}
+
+#sensitivity-control label {
+  color: #cc7088;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+#sensitivity {
+  -webkit-appearance: none;
+  width: 140px;
+  height: 4px;
+  background: rgba(232, 117, 138, 0.2);
+  border-radius: 2px;
+  outline: none;
+}
+
+#sensitivity::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #e8758a;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* ===== SCENE 2: HEART PATH ===== */
+#scene2 {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#heart-svg {
+  position: absolute;
+  width: 80vmin;
+  height: 80vmin;
+  max-width: 500px;
+  max-height: 500px;
+}
+
+#small-candles-container {
+  position: absolute;
+  width: 80vmin;
+  height: 80vmin;
+  max-width: 500px;
+  max-height: 500px;
+}
+
+/* Small candles */
+.small-candle {
+  position: absolute;
+  width: 10px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+}
+
+.small-candle .sc-body {
+  width: 10px;
+  height: 20px;
+  background: linear-gradient(135deg, #f8b4c8, #e87da0);
+  border-radius: 3px 3px 1px 1px;
+  position: absolute;
+  bottom: 0;
+  box-shadow: 0 2px 6px rgba(232, 117, 138, 0.3);
+}
+
+.small-candle .sc-flame {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  width: 7px;
+  height: 16px;
+  background: radial-gradient(ellipse at center bottom,
+    #fff 0%, #ffcc33 40%, #ff6600 70%, transparent 100%
+  );
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  filter: blur(0.5px);
+  opacity: 0;
+  transition: none;
+}
+
+.small-candle .sc-flame.lit {
+  animation: small-flicker 0.2s ease-in-out infinite alternate;
+}
+
+@keyframes small-flicker {
+  0%   { transform: translateX(-50%) scale(1) rotate(-1deg); }
+  100% { transform: translateX(-50%) scale(1.05) rotate(1deg); }
+}
+
+.small-candle .sc-glow {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(circle, rgba(255,130,160,0.35) 0%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Heart glow overlay */
+#heart-glow {
+  position: absolute;
+  width: 80vmin;
+  height: 80vmin;
+  max-width: 500px;
+  max-height: 500px;
+  background: radial-gradient(ellipse, rgba(232,117,138,0.12) 0%, transparent 60%);
+  animation: heart-beat 1s ease-in-out infinite;
+}
+
+@keyframes heart-beat {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+/* ===== VALENTINE DECORATIONS ===== */
+
+.floating-heart {
+  position: absolute;
+  color: #e8758a;
+  font-size: 1.2rem;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes float-heart {
+  0% { opacity: 0.8; transform: translateY(0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(-200px) scale(0.3) rotate(30deg); }
+}
+
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes confetti-fall {
+  0% { opacity: 1; transform: translateY(-20px) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+}
+
+.flower {
+  position: absolute;
+  font-size: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes bloom {
+  0% { opacity: 0; transform: scale(0) rotate(-30deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(10deg); }
+  100% { opacity: 0.8; transform: scale(1) rotate(0deg); }
+}
+
+/* ===== FINALE: MUSICIANS & DANCERS ===== */
+#finale {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+#musicians {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  justify-content: center;
+  z-index: 10; /* Ensure main musicians are above background dancers */
+}
+
+.musician-gif {
+  max-height: 200px;
+  width: auto;
+  display: block;
+}
+
+/* BACKGROUND DANCERS */
+#background-dancers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1; /* Behind musicians */
+}
+
+.bg-dancer {
+  position: absolute;
+  object-fit: contain;
+  opacity: 0.9;
+}
+
+/* Positions around the heart */
+/* Top Left: Jumping Dog */
+.pos-tl {
+  top: 5%;
+  left: 5%;
+  width: 80px;
+}
+
+/* Top Right: Tall Cat */
+.pos-tr {
+  top: 5%;
+  right: 5%;
+  width: 130px;
+  transform: scaleX(-1); /* Face inward */
+}
+
+/* Mid Left: Rolling Dog */
+.pos-ml {
+  top: 45%;
+  left: 2%;
+  width: 140px;
+}
+
+/* Bottom Left: Dancing Cat */
+.pos-bl {
+  bottom: 15%;
+  left: 20%;
+  width: 130px;
+}
+
+/* Bottom Right: Fluffy Cat */
+.pos-br {
+  bottom: 15%;
+  right: 10%;
+  width: 130px;
+  transform: scaleX(-1); /* Face inward */
+}
+
+/* ===== FLOATING NOTES ===== */
+#floating-notes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+.music-note {
+  position: absolute;
+  font-size: 1.5rem;
+  color: rgba(232, 117, 138, 0.8);
+  animation: float-note 3s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes float-note {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translateY(-120px) rotate(20deg) scale(0.5); }
+}
+
+/* ===== KARAOKE LYRICS ===== */
+#karaoke {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  pointer-events: none;
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+}
+
+#lyric-line {
+  color: #d4546a;
+  font-size: 1.4rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 20px rgba(232, 117, 138, 0.3);
+  line-height: 1.6;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+#lyric-line.visible {
+  opacity: 1;
+}
+
+/* ===== SPARKLE TRANSITION ===== */
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #e8758a;
+  border-radius: 50%;
+  animation: sparkle-anim 0.8s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes sparkle-anim {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  #heart-svg, #small-candles-container, #heart-glow { width: 90vmin; height: 90vmin; }
+  #musicians { gap: 20px; transform: scale(0.85); }
+  .musician-gif { max-height: 150px; } 
+  #lyric-line { font-size: 1.1rem; }
+  #tap-overlay span { font-size: 1.3rem; }
+  #blow-instruction { font-size: 1.6rem; }
+  .wax { width: 90px; height: 400px; }
+  .candle-base { width: 120px; }
+  .flame { width: 40px; height: 85px; }
+
+  /* Scale background dancers on mobile */
+  .pos-tl { width: 30px; top: 2%; left: 2%; }
+  .pos-tr { width: 70px; top: 2%; right: 2%; }
+  .pos-ml { width: 80px; top: 40%; left: -10px; }
+  .pos-bl { width: 70px; bottom: 20%; left: 5%; }
+  .pos-br { width: 70px; bottom: 20%; right: 5%; }
+}
+
+@media (max-height: 500px) {
+  #musicians { transform: scale(0.7); }
+}

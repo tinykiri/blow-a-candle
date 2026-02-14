@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💕 Happy Valentine's Day 💘</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div id="valentine-title" class="hidden">
+      Happy Valentine's Day
+      <div id="photo-frame">
+        <div id="heart-clip">
+          <video id="camera-feed" autoplay playsinline muted></video>
+        </div>
+        <div id="photo-caption">the love of my life</div>
+      </div>
+    </div>
+    <div id="scene1">
+      <div id="tap-overlay">
+        <span>Tap to Start</span>
+      </div>
+      <div id="blow-instruction" class="hidden">Blow it!</div>
+      <div id="mic-bar" class="hidden">
+        <div id="mic-level"></div>
+      </div>
+      <div id="main-candle-container">
+        <div id="main-candle">
+          <div class="flame-container">
+            <div class="flame">
+              <div class="flame-inner"></div>
+            </div>
+          </div>
+          <div class="smoke-container" id="smoke-container"></div>
+          <div class="candle-body">
+            <div class="wick"></div>
+            <div class="wax"></div>
+            <div class="candle-base"></div>
+          </div>
+        </div>
+      </div>
+      <div id="sensitivity-control">
+        <label for="sensitivity">Mic Sensitivity</label>
+        <input type="range" id="sensitivity" min="1" max="100" value="50">
+      </div>
+    </div>
+
+    <div id="scene2" class="hidden">
+      <svg id="heart-svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+        <path id="heart-path" d="M200,350 C80,280 10,210 10,150 C10,90 50,50 100,50 C140,50 175,75 200,110 C225,75 260,50 300,50 C350,50 390,90 390,150 C390,210 320,280 200,350 Z" fill="none" stroke="none"/>
+      </svg>
+      <div id="small-candles-container"></div>
+      <div id="heart-glow" class="hidden"></div>
+
+      <div id="finale" class="hidden">
+        
+        <div id="background-dancers">
+          <img src="83b685baf371a87811fc86bac219573a.gif" class="bg-dancer pos-tl" alt="Jumping Dog">
+          
+          <img src="source.gif" class="bg-dancer pos-tr" alt="Tall Cat">
+          
+          <img src="1662442413_521922_gif-url.gif" class="bg-dancer pos-ml" alt="Rolling Dog">
+          
+          <img src="cat-dance.gif" class="bg-dancer pos-bl" alt="Dancing Cat">
+          
+          <img src="200w.gif" class="bg-dancer pos-br" alt="Fluffy Cat">
+        </div>
+
+        <div id="musicians">
+          <div class="musician">
+            <img src="c98ce9425ec8ac52e05efaf336a7bd66.gif" class="musician-gif" alt="Cat playing piano">
+          </div>
+          <div class="musician">
+            <img src="dog-guitarist.gif" class="musician-gif" alt="Dog playing guitar">
+          </div>
+        </div>
+        <div id="floating-notes"></div>
+      </div>
+    </div>
+
+    <div id="karaoke" class="hidden">
+      <div id="lyric-line"></div>
+    </div>
+  </div>
+
+  <audio id="finale-song" preload="auto">
+    <source src="finale_song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
